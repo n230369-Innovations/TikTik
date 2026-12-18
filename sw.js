@@ -1,19 +1,14 @@
-
-const CACHE_NAME = "tiktik-v1";
-
+const CACHE_NAME = "tiktik-v2";
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
+    "./manifest.json",
     "./format.css",
     "./script.js",
-
-    // JavaScript files
     "./alarm.js",
     "./timer.js",
     "./stopwatch.js",
     "./worldClock.js",
-
-    // Assets
     "./assets/alarm.mp3",
     "./assets/clock-solid-full.svg",
     "./assets/icons/icon-192.png",
@@ -47,9 +42,12 @@ self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
 
     event.respondWith(
-        caches.match(event.request)
-            .then(cachedResponse => {
-                return cachedResponse || fetch(event.request);
-            })
+        caches.match(event.request).then(cachedResponse => {
+            if (cachedResponse) {
+                return cachedResponse;
+            }
+
+            return fetch(event.request);
+        })
     );
 });
