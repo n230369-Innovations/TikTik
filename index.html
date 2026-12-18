@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="format.css">
+</head>
+<body>
+
+    <!-- INTRO -->
+    <div id="intro">
+        <i class="fa-regular fa-clock intro-icon"></i>
+        <h1>TikTik</h1>
+        <p>Make every second count..</p>
+    </div>
+
+    <!-- WEBSITE -->
+    <div id="webpage" class="hidden">
+        <header>
+            <div class="logo">
+                <i class="fa-regular fa-clock"></i>
+                <h1>TikTik</h1>
+            </div>
+            <nav class="navigation">
+                <button class="nav-btn active" data-active="stopwatch">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span>Stopwatch</span>
+                </button>
+
+                <button class="nav-btn" data-active="alarm">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>Alarm</span>
+                </button>
+
+                <button class="nav-btn" data-active="world-clock">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <span>World Clock</span>
+                </button>
+
+                <button class="nav-btn" data-active="timer">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <span>Timer</span>
+                </button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- STOPWATCH -->
+            <section class="page active" id="stopwatch">
+                <div class="section-heading">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <h2>Stopwatch</h2>
+                </div>
+                <div class="card">
+                    <p class="card-label">ELAPSED TIME</p>
+                    <div class="time-display" id="stopwatchDisplay">
+                        00:00:00.00
+                    </div>
+                    <div class="controls">
+                        <button class="control-btn" id="stopwatchStart"
+                            aria-label="Start stopwatch">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <button class="control-btn secondary"
+                            id="stopwatchReset" aria-label="Reset stopwatch">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                    <p class="status" id="stopwatchStatus">Ready to start</p>
+                </div>
+            </section>
+
+            <!-- ALARM -->
+            <section class="page" id="alarm">
+                <div class="section-heading">
+                    <i class="fa-regular fa-bell"></i>
+                    <h2>Alarm</h2>
+                </div>
+
+                <div class="card">
+                    <p class="card-label">CURRENT TIME</p>
+
+                    <div class="time-display" id="alarmClock">
+                        00:00:00
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alarmTime">Set alarm time</label>
+                        <input type="time" id="alarmTime">
+                    </div>
+
+                    <div class="controls">
+                        <button class="action-btn" id="setAlarm">
+                            <i class="fa-solid fa-bell"></i>
+                            Set Alarm
+                        </button>
+
+                        <button class="action-btn secondary"
+                            id="clearAlarm">
+                            <i class="fa-solid fa-xmark"></i>
+                            Clear
+                        </button>
+                    </div>
+
+                    <p class="status" id="alarmStatus">No alarm set</p>
+                </div>
+            </section>
+
+            <!-- WORLD CLOCK -->
+            <section class="page" id="world-clock">
+                <div class="section-heading">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <h2>World Clock</h2>
+                </div>
+                <div class="card">
+                    <p class="card-label">SELECT TIME ZONE</p>
+                    <select id="timezone">
+                        <option value="Asia/Kolkata">India</option>
+                        <option value="America/New_York">New York</option>
+                        <option value="Europe/London">London</option>
+                        <option value="Asia/Tokyo">Tokyo</option>
+                        <option value="Australia/Sydney">Sydney</option>
+                        <option value="Europe/Paris">Paris</option>
+                    </select>
+
+                    <div class="time-display" id="worldClockDisplay">
+                        00:00:00
+                    </div>
+
+                    <p class="timezone-name" id="timezoneName">
+                        India
+                    </p>
+                </div>
+            </section>
+
+            <!-- TIMER -->
+            <section class="page" id="timer">
+                <div class="section-heading">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <h2>Timer</h2>
+                </div>
+
+                <div class="card">
+                    <p class="card-label">COUNTDOWN</p>
+
+                    <div class="time-display" id="timerDisplay">
+                        00:00:00
+                    </div>
+
+                    <div class="timer-inputs">
+                        <div>
+                            <input type="number" id="hours"
+                                min="0" max="99" placeholder="00">
+                            <label for="hours">Hours</label>
+                        </div>
+
+                        <div>
+                            <input type="number" id="minutes"
+                                min="0" max="59" placeholder="00">
+                            <label for="minutes">Minutes</label>
+                        </div>
+
+                        <div>
+                            <input type="number" id="seconds"
+                                min="0" max="59" placeholder="00">
+                            <label for="seconds">Seconds</label>
+                        </div>
+                    </div>
+
+                    <div class="presets">
+                        <button data-minutes="1">1 min</button>
+                        <button data-minutes="5">5 min</button>
+                        <button data-minutes="10">10 min</button>
+                        <button data-minutes="15">15 min</button>
+                    </div>
+
+                    <div class="controls">
+                        <button class="control-btn" id="startPause"
+                            aria-label="Start timer">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                        <button class="control-btn secondary"
+                            id="resetTimer" aria-label="Reset timer">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+
+                    <p class="status" id="timerStatus">Ready to start</p>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>MADE WITH <i class="fa-solid fa-heart"></i> BY DIGITAL DYNAMIC..</p>
+        </footer>
+
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="alarmSound" src="assets/alarm.mp3" preload="auto"></audio>
+    <audio id="timerSound" src="assets/alarm.mp3" preload="auto"></audio>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+    <script src="stopwatch.js"></script>
+    <script src="alarm.js"></script>
+    <script src="worldClock.js"></script>
+    <script src="timer.js"></script>
+
+</body>
+</html>
