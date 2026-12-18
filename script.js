@@ -22,3 +22,18 @@ navButtons.forEach(button => {
         document.getElementById(target).classList.add("active");
     });
 });
+// ________________________________________
+// for pwa _____________________________
+// ____________________________
+// Register Service Worker
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+            .then(registration => {
+                console.log("PWA Service Worker registered!");
+            })
+            .catch(error => {
+                console.error("Service Worker error:", error);
+            });
+    });
+}
